@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 40 20% 97%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 40 20% 97%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 40 20% 97%;
+
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 40 20% 97%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 30 60% 45%;
+    --accent-foreground: 40 20% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 20% 97%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 43 74% 52%;
+
+    --gold: 43 74% 52%;
+    --copper: 30 60% 45%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-background/80 backdrop-blur-md border border-border/50;
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.3);
+  }
+
+  .gold-glow-hover {
+    @apply transition-shadow duration-300;
+  }
+
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 30px hsl(var(--gold) / 0.4);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-[hsl(var(--gold))] to-[hsl(var(--copper))] bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 md:px-6 md:py-24 lg:px-8 lg:py-32;
+  }
+
+  .container-custom {
+    @apply mx-auto max-w-7xl px-4 md:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
